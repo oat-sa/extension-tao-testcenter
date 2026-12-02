@@ -1,4 +1,5 @@
 <?php
+
 /**
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -32,8 +33,7 @@ use oat\taoTestCenter\model\TestCenterService;
  */
 abstract class AbstractRestController extends \tao_actions_RestController
 {
-
-    const PARAMETER_TEST_CENTER_ID = 'testCenter';
+    protected const PARAMETER_TEST_CENTER_ID = 'testCenter';
 
     abstract public function post();
 
@@ -53,7 +53,10 @@ abstract class AbstractRestController extends \tao_actions_RestController
 
             return $this->getAndCheckResource($testCenterUri, TestCenterService::CLASS_URI);
         } catch (common_exception_MissingParameter $e) {
-            throw new common_exception_RestApi(__('Missed required parameter: `%s`', self::PARAMETER_TEST_CENTER_ID), 400);
+            throw new common_exception_RestApi(
+                __('Missed required parameter: `%s`', self::PARAMETER_TEST_CENTER_ID),
+                400
+            );
         } catch (common_exception_ResourceNotFound $e) {
             throw new common_exception_ResourceNotFound(__('Test Center `%s` does not exist.', $testCenterUri), 404);
         }
@@ -103,7 +106,7 @@ abstract class AbstractRestController extends \tao_actions_RestController
      */
     protected function getRequestPutData()
     {
-        parse_str($this->getPsrRequest()->getBody(), $params);
+        parse_str((string)$this->getPsrRequest()->getBody(), $params);
         return $params;
     }
 }
