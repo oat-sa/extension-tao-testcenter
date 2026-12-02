@@ -103,7 +103,7 @@ abstract class AbstractRestController extends \tao_actions_RestController
      */
     protected function getRequestPutData()
     {
-        parse_str($this->getPsrRequest()->getBody(), $params);
+        parse_str((string)$this->getPsrRequest()->getBody(), $params);
         return $params;
     }
 }
